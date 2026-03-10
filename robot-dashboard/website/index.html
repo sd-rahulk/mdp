@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- MediaPipe Hands for Gesture Recognition -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <!-- Nipple.js for Virtual Joystick -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Header & Connection Status -->
+        <header class="glass-panel">
+            <h1>NEURAL<span>BOT</span> CPX</h1>
+            <div class="connection-bar">
+                <input type="text" id="robot-ip" placeholder="Target IP (e.g. 192.168.1.5)">
+                <button id="connect-btn" class="primary-btn">Connect Relay</button>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot" id="status-dot"></div>
+                <span id="status-text">Disconnected</span>
+            </div>
+            <div class="command-feedback">
+                CMD: <span id="current-cmd" class="cmd-text">WAITING</span>
+            </div>
+        </header>
+
+        <!-- Mode Selector -->
+        <div class="tabs glass-panel">
+            <button class="tab-btn active" data-tab="joystick">JOYSTICK</button>
+            <button class="tab-btn" data-tab="voice">VOICE</button>
+            <button class="tab-btn" data-tab="gesture">GESTURE</button>
+        </div>
+
+        <!-- Main Interface Areas -->
+        <main class="control-area glass-panel">
+
+            <!-- JOYSTICK MODULE -->
+            <div id="joystick-module" class="module-content active">
+                <h2>MANUAL OVERRIDE</h2>
+                <div id="joystick-zone"></div>
+            </div>
+
+            <!-- VOICE MODULE -->
+            <div id="voice-module" class="module-content">
+                <h2>VOCAL COMMAND</h2>
+                <div class="voice-wrapper">
+                    <button id="mic-btn" class="mic-btn">
+                        <svg viewBox="0 0 24 24" fill="none" class="mic-icon" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="22"></line>
+                        </svg>
+                    </button>
+                    <p id="voice-transcript" class="transcript">Listening for: Forward, Backward, Left, Right, Stop.</p>
+                </div>
+            </div>
+
+            <!-- GESTURE MODULE -->
+            <div id="gesture-module" class="module-content">
+                <h2>NEURAL VISION</h2>
+                <div class="gesture-wrapper">
+                    <video id="webcam_video" style="display: none;" playsinline autoplay muted></video>
+                    <canvas id="output_canvas"></canvas>
+                    <div class="gesture-guide">
+                        <ul>
+                            <li>🤚 <b>Open Hand</b>: Forward</li>
+                            <li>✊ <b>Closed Fist</b>: Stop</li>
+                            <li>☝️ <b>One Finger</b>: Left</li>
+                            <li>✌️ <b>Two Fingers</b>: Right</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
